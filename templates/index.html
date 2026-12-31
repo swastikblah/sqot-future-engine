@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="SQOT helps you explore evidence-aware possible futures. Scenarios are possibilities, not predictions.">
+  <title>SQOT — Explore Tomorrow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="SQOT home"><span class="brand-mark">S</span><span>SQOT<span class="brand-dot">.</span></span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#explore">Explore</a>
+      <a href="#method">How it works</a>
+      <a href="#sources">Sources</a>
+    </nav>
+    <span class="top-pill"><span class="live-dot"></span> FUTURE ENGINE <b>2.0</b></span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> RESEARCH · SCENARIOS · POSSIBILITY</div>
+      <h1>The future isn't<br><span class="gradient-text">written yet.</span></h1>
+      <p class="hero-copy">Explore what tomorrow <em>could</em> look like — using today's signals, research and clearly labelled assumptions.</p>
+      <a class="hero-cta" href="#explore">Build a future scenario <span aria-hidden="true">↓</span></a>
+      <div class="hero-orbit" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit-core"><span>未来</span><small>WHAT IF?</small></div><i class="orbit-node node-a"></i><i class="orbit-node node-b"></i><i class="orbit-node node-c"></i></div>
+    </section>
+
+    <section class="explorer-section" id="explore">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR SCENARIO STARTS HERE</div><h2>Choose your coordinates.</h2></div>
+        <p>Pick a year and a country. Add a city to give the scenario a local focus.</p>
+      </div>
+
+      <form class="control-panel" id="scenarioForm">
+        <div class="field-group">
+          <label for="year">TIME HORIZON</label>
+          <div class="select-wrap"><select id="year" name="year"><option value="2030">2030 <span>· near future</span></option><option value="2040" selected>2040 · mid future</option><option value="2050">2050 · long range</option><option value="2100">2100 · deep future</option></select><span class="select-arrow">⌄</span></div>
+        </div>
+        <div class="field-group">
+          <label for="country">COUNTRY</label>
+          <div class="select-wrap"><select id="country" name="country">
+            <option>India</option><option>Japan</option><option>United States</option><option>China</option><option>United Kingdom</option><option>United Arab Emirates</option><option>Germany</option><option>Brazil</option><option>Canada</option><option>Australia</option><option>France</option>
+          </select><span class="select-arrow">⌄</span></div>
+        </div>
+        <div class="field-group city-field">
+          <label for="city">CITY / REGION <span class="optional">OPTIONAL</span></label>
+          <input id="city" name="city" type="text" maxlength="48" placeholder="e.g. Patna, Bihar">
+        </div>
+        <button class="generate-btn" type="submit"><span>EXPLORE FUTURE</span><span class="btn-arrow">↗</span></button>
+        <div class="form-note"><span class="info-icon">i</span> SQOT creates an illustrative scenario. It does not predict the future.</div>
+      </form>
+
+      <section id="results" class="results" aria-live="polite" hidden>
+        <div class="results-topline"><div><div class="eyebrow"><span class="eyebrow-line"></span> SCENARIO OUTPUT <span class="version-tag">SQOT / 2.0</span></div><h2 id="resultTitle">A possible future</h2><p class="result-subtitle" id="resultSubtitle"></p></div><div class="result-actions"><button class="utility-btn" id="copyBtn" type="button">⧉ <span>Copy summary</span></button><button class="utility-btn" id="printBtn" type="button">↗ <span>Print / PDF</span></button></div></div>
+        <div class="notice-banner"><span class="notice-symbol">◇</span><div><strong>Scenario, not prediction</strong><p>This is a plausible pathway built from broad research themes and stated assumptions. It is not a verified forecast for this country or city.</p></div><span class="notice-chip">ILLUSTRATIVE</span></div>
+        <div class="scenario-overview">
+          <div class="overview-main"><div class="mini-label">THE BIG PICTURE</div><p id="overviewText"></p></div>
+          <div class="overview-stats"><div><span class="mini-label">TIME HORIZON</span><strong id="horizonLabel">14 years</strong></div><div><span class="mini-label">EVIDENCE STATUS</span><strong class="status-mixed">Mixed signals</strong></div><div><span class="mini-label">UNCERTAINTY</span><strong class="status-high">Increases over time</strong></div></div>
+        </div>
+        <div class="topic-heading"><div><div class="mini-label">EXPLORE THE SYSTEMS</div><h3>Six parts of a possible tomorrow.</h3></div><span class="topic-count">06 / LENSES</span></div>
+        <div class="topic-grid" id="topicGrid"></div>
+        <div class="assumptions-panel"><div class="assumptions-title"><div><div class="mini-label">READ THE FINE PRINT</div><h3>What this scenario assumes</h3></div><span class="assumption-icon">＋</span></div><ul id="assumptionsList"></ul><p class="assumption-foot">SQOT 2.0 currently uses a transparent, rule-based scenario template. It does not fetch live statistics or use a connected AI model. The scenario is a starting point for research, not a substitute for country-specific data.</p></div>
+        <div class="sources-panel" id="sources"><div class="sources-header"><div><div class="mini-label">GO FURTHER</div><h3>Research starting points</h3><p>Open these institutions to check evidence and explore updated reports.</p></div><span class="source-icon">↗</span></div><div class="source-list" id="sourceList"></div></div>
+      </section>
+    </section>
+
+    <section class="method-section" id="method">
+      <div class="method-intro"><div class="eyebrow"><span class="eyebrow-line"></span> THE SQOT METHOD</div><h2>Not fortune-telling.<br><span class="gradient-text">Future thinking.</span></h2><p>A useful future scenario should show what is known, what is assumed and what remains uncertain.</p></div>
+      <div class="method-steps">
+        <article class="method-step"><span class="step-number">01</span><div><h3>Start with signals</h3><p>Look at long-term forces such as population, energy, technology, climate and infrastructure.</p></div></article>
+        <article class="method-step"><span class="step-number">02</span><div><h3>Build a pathway</h3><p>Connect those forces into one possible scenario. Different choices can lead to different outcomes.</p></div></article>
+        <article class="method-step"><span class="step-number">03</span><div><h3>Show uncertainty</h3><p>Separate evidence from assumptions. The farther away the year, the less certain any detailed scenario becomes.</p></div></article>
+      </div>
+    </section>
+
+    <section class="disclaimer-section"><span class="disclaimer-icon">ⓘ</span><div><strong>Important disclaimer</strong><p>SQOT does not know or guarantee the future. Its scenarios are educational illustrations based on broad themes and explicit assumptions. Real outcomes depend on decisions, discoveries, events and conditions that may change. Always consult original research and current official data before treating a scenario as evidence.</p></div></section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">S</span><span>SQOT<span class="brand-dot">.</span></span></a><span>EXPLORE POSSIBILITIES. UNDERSTAND TOMORROW.</span><span>© 2026 SQOT · VERSION 2.0</span></footer>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
